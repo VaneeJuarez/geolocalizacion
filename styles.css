@@ -1,0 +1,106 @@
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f1f5f9;
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+header {
+  background: #1d4ed8;
+  color: #fff;
+  text-align: center;
+  padding: calc(1rem + env(safe-area-inset-top)) 1rem 1rem;
+}
+
+header h1, header p { margin: 0; }
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+}
+
+h2 { font-size: 1.1rem; margin-top: 0; }
+
+.tarjeta {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, .12);
+}
+
+.destacada { border: 2px solid #1d4ed8; }
+
+label { display: block; font-weight: 600; margin-bottom: .25rem; }
+
+textarea, select, input {
+  width: 100%;
+  font: inherit;
+  font-size: 16px; /* Evita el zoom automático en iOS */
+  padding: .6rem;
+  margin-bottom: .75rem;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+}
+
+button {
+  width: 100%;
+  min-height: 44px;
+  margin-top: .5rem;
+  font: inherit;
+  font-weight: 600;
+  border: 2px solid #1d4ed8;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: #fff;
+  cursor: pointer;
+}
+
+button.secundario { background: #fff; color: #1d4ed8; }
+
+button:disabled { opacity: .5; cursor: wait; }
+
+.nota { font-size: .9rem; color: #475569; }
+
+.estado {
+  padding: .75rem 1rem;
+  border-radius: 8px;
+  background: #e2e8f0;
+}
+
+.estado.error { background: #fee2e2; color: #991b1b; }
+.estado.ok { background: #dcfce7; color: #166534; }
+.estado.cargando { background: #dbeafe; color: #1e40af; }
+
+.aviso {
+  background: #fef9c3;
+  color: #713f12;
+  padding: .75rem;
+  border-radius: 8px;
+  font-size: .9rem;
+}
+
+.insignia {
+  display: inline-block;
+  padding: .3rem .75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+.insignia.alta { background: #dcfce7; color: #166534; }
+.insignia.aproximada { background: #fef3c7; color: #92400e; }
+
+dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; margin-bottom: 0; }
+dt { font-weight: 600; }
+dd { margin: 0; text-align: right; }
+
+pre { white-space: pre-wrap; word-break: break-word; font-size: .85rem; }

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geo Reportes</title>
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Geo Reportes">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header>
+    <h1>Geo Reportes</h1>
+    <p id="info-plataforma"></p>
+  </header>
+
+  <main>
+    <form id="form-reporte" class="tarjeta">
+      <h2>Reporte técnico</h2>
+      <label for="input-descripcion">Descripción de la incidencia</label>
+      <textarea id="input-descripcion" rows="3" required></textarea>
+
+      <p id="adjunto" class="nota">Sin ubicación adjunta.</p>
+      <button type="button" id="btn-adjuntar">Adjuntar mi ubicación</button>
+      <button type="button" id="btn-sucursal" class="secundario">Buscar sucursal más cercana</button>
+      <button type="submit" class="secundario">Generar reporte</button>
+    </form>
+
+    <!-- Paso 1: pre-permiso, antes de tocar navigator.geolocation -->
+    <section id="tarjeta-permiso" class="tarjeta destacada" hidden>
+      <h2>¿Compartir tu ubicación?</h2>
+      <p id="texto-permiso"></p>
+      <p class="nota">Después de continuar, tu navegador te pedirá confirmación.</p>
+      <button type="button" id="btn-compartir">Compartir mi ubicación</button>
+      <button type="button" id="btn-manual" class="secundario">Elegir mi zona manualmente</button>
+    </section>
+
+    <p id="estado" class="estado" role="status" aria-live="polite" hidden></p>
+    <button type="button" id="btn-cancelar" class="secundario" hidden>Cancelar y elegir zona manualmente</button>
+
+    <!-- Paso 2: resultado con diagnóstico de precisión -->
+    <section id="resultado" class="tarjeta" hidden>
+      <span id="insignia" class="insignia"></span>
+      <dl>
+        <dt>Margen de error</dt><dd id="dato-precision"></dd>
+        <dt>Latitud</dt><dd id="dato-latitud"></dd>
+        <dt>Longitud</dt><dd id="dato-longitud"></dd>
+        <dt>Hora de lectura</dt><dd id="dato-hora"></dd>
+        <dt>Sucursal más cercana</dt><dd id="dato-cercana"></dd>
+      </dl>
+    </section>
+
+    <!-- Plan B obligatorio -->
+    <section id="panel-manual" class="tarjeta" hidden>
+      <h2>Selección manual de zona</h2>
+      <p id="ayuda-permiso" class="aviso" hidden></p>
+      <label for="select-zona">Zona</label>
+      <select id="select-zona">
+        <option value="">Selecciona una zona…</option>
+      </select>
+      <label for="input-referencia">Dirección o referencia (opcional)</label>
+      <input type="text" id="input-referencia" autocomplete="street-address">
+      <button type="button" id="btn-confirmar-zona">Usar esta zona</button>
+      <button type="button" id="btn-reintentar" class="secundario" hidden>Reintentar con baja precisión</button>
+    </section>
+
+    <section id="salida" class="tarjeta" hidden>
+      <h2>Reporte generado</h2>
+      <pre id="paquete"></pre>
+    </section>
+  </main>
+
+  <script src="./geo-helper.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
