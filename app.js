@@ -168,7 +168,11 @@ function renderizarUbicacion(ubicacion, proposito) {
   if (proposito === 'reporte') {
     ubicacionAdjunta = Object.assign({ origen: 'dispositivo', calidad: diagnostico.nivel }, ubicacion);
     actualizarAdjunto();
+  } else {
+    mostrarEstado('Tu sucursal más cercana es ' + cercana.nombre + ', a ' + cercana.km.toFixed(1) + ' km.', 'ok');
   }
+  // En pantallas pequeñas el resultado queda debajo de los botones.
+  $(proposito === 'reporte' ? 'resultado' : 'estado').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 /* ---------- Plan B: selector manual ---------- */
@@ -188,6 +192,15 @@ function confirmarZonaManual() {
 
   if (!zona) {
     mostrarEstado('Selecciona una zona para continuar.', 'error');
+    return;
+  }
+
+  // Buscar sucursal no debe modificar la ubicación adjunta al reporte.
+  if (propositoActual === 'sucursal') {
+    mostrar('panel-manual', false);
+    mostrar('resultado', false);
+    mostrarEstado('Te corresponde la sucursal de ' + zona + '.', 'ok');
+    $('estado').scrollIntoView({ behavior: 'smooth', block: 'start' });
     return;
   }
 

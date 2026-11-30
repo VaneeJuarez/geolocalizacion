@@ -1,6 +1,6 @@
 // sw.js - Service Worker con precaché del App Shell (rutas relativas).
 const PREFIJO = 'geo-reportes-';
-const CACHE = PREFIJO + 'v1'; // Sube la versión cuando cambies algún archivo
+const CACHE = PREFIJO + 'v2'; // Sube la versión cuando cambies algún archivo
 
 const APP_SHELL = [
   './',
